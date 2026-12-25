@@ -88,9 +88,16 @@ class LoopService : Service() {
         _intervalSeconds.value = seconds.coerceIn(1, 60)
     }
 
+    private fun generateRandomCode(length: Int = 6): String {
+        val charPool = ('a'..'z') + ('A'..'Z') + ('0'..'9')
+        return (1..length)
+            .map { charPool.random() }
+            .joinToString("")
+    }
+
     fun generateAndOpenLink(): String {
-        val uuid = UUID.randomUUID().toString()
-        val url = "https://market.yandex.ru/cc/BqLTBJ?pet_code=$uuid&utm_campaign=sharing_mechanics&utm_content=wheel_pets&utm_medium=sharing"
+        val code = generateRandomCode(6)
+        val url = "https://market.yandex.ru/cc/$code"
 
         _generatedCount.value += 1
         _lastGeneratedUrl.value = url

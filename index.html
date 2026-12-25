@@ -355,20 +355,18 @@
     let intervalSeconds = 5;
     let history = [];
 
-    function generateUUID() {
-        if (typeof crypto !== 'undefined' && crypto.randomUUID) {
-            return crypto.randomUUID();
+    function generateRandomCode(length = 6) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let result = '';
+        for (let i = 0; i < length; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
         }
-        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-            const r = Math.random() * 16 | 0;
-            const v = c === 'x' ? r : (r & 0x3 | 0x8);
-            return v.toString(16);
-        });
+        return result;
     }
 
     function createLink() {
-        const uuid = generateUUID();
-        return `https://market.yandex.ru/cc/BqLTBJ?pet_code=${uuid}&utm_campaign=sharing_mechanics&utm_content=wheel_pets&utm_medium=sharing`;
+        const code = generateRandomCode(6);
+        return `https://market.yandex.ru/cc/${code}`;
     }
 
     function generateAndOpenSingle() {
