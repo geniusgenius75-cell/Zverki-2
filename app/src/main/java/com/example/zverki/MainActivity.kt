@@ -237,7 +237,7 @@ fun MainScreen() {
                     lastUrl = lastUrl,
                     onGenerateSingle = {
                         val uuid = UUID.randomUUID().toString()
-                        val url = "https://market.yandex.ru/pets?pet_code=$uuid&utm_campaign=sharing_mechanics&utm_content=wheel_pets&utm_medium=sharing"
+                        val url = "https://market.yandex.ru/cc/BqLTBJ?pet_code=$uuid&utm_campaign=sharing_mechanics&utm_content=wheel_pets&utm_medium=sharing"
                         try {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
                                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

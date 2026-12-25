@@ -90,7 +90,7 @@ class LoopService : Service() {
 
     fun generateAndOpenLink(): String {
         val uuid = UUID.randomUUID().toString()
-        val url = "https://market.yandex.ru/pets?pet_code=$uuid&utm_campaign=sharing_mechanics&utm_content=wheel_pets&utm_medium=sharing"
+        val url = "https://market.yandex.ru/cc/BqLTBJ?pet_code=$uuid&utm_campaign=sharing_mechanics&utm_content=wheel_pets&utm_medium=sharing"
 
         _generatedCount.value += 1
         _lastGeneratedUrl.value = url
